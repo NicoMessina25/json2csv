@@ -5,8 +5,7 @@ Proyecto de prueba para realizar el TP N°5 de la materia Calidad de Software - 
 
 Copyright (C) Nicolás Messina 2026
 
-Este programa se encuentra bajo una Licencia Creative Commons Atribución-NoComercial 4.0 Internacional.
-Permite: compartir, adaptar y modificar sin fines comerciales, citando al autor.
+Este programa se encuentra bajo una licencia MIT.
 
 ## Estado
 
