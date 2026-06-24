@@ -116,7 +116,9 @@ def test_convert_file_writes_csv_output(tmp_path: Path) -> None:
     )
 
     assert result == destination
-    assert destination.read_text(encoding="utf-8").splitlines() == ["id,name", "1,A", "2,B"]
+    assert destination.read_text(
+        encoding="utf-8"
+    ).splitlines() == ["id,name", "1,A", "2,B"]
 
 
 def test_convert_file_raises_when_source_is_missing(tmp_path: Path) -> None:
@@ -149,4 +151,8 @@ def test_convert_text_preserves_rows(
     writer.writeheader()
     writer.writerows(rows)
 
-    assert result.replace("\r\n", "\n") == expected_buffer.getvalue().replace("\r\n", "\n")
+    assert result.replace(
+        "\r\n", "\n"
+    ) == expected_buffer.getvalue().replace(
+        "\r\n", "\n"
+    )

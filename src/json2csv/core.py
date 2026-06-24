@@ -6,7 +6,7 @@ import csv
 import io
 import json
 from pathlib import Path
-from typing import Final, cast, Any
+from typing import Any, Final, cast
 
 from json2csv.exceptions import (
     ConversionRuntimeError,
@@ -110,7 +110,6 @@ class JsonToCsvConverter:
         data: object,
     ) -> list[dict[str, Any]]:
         """Validate that JSON data is a list of objects."""
-
         if not isinstance(data, list):
             msg = "JSON root element must be an array."
             raise ConversionRuntimeError(msg)
