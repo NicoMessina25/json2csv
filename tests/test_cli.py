@@ -19,8 +19,8 @@ def test_main_generates_csv_file(
     destination = tmp_path / "output.csv"
     source.write_text(
         json.dumps([
-            {"id": 1, "name": "Ada"},
-            {"id": 2, "name": "Grace"},
+            {"name": "Ada", "role": "Engineer"},
+            {"name": "Grace", "role": "Scientist"},
         ]),
         encoding="utf-8",
     )
@@ -29,9 +29,9 @@ def test_main_generates_csv_file(
 
     assert result == 0
     assert destination.read_text(encoding="utf-8").splitlines() == [
-        "id,name",
-        "1,Ada",
-        "2,Grace",
+        "name,role",
+        "Ada,Engineer",
+        "Grace,Scientist",
     ]
     assert "Generated" in capsys.readouterr().out
 
