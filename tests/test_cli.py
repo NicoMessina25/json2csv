@@ -18,10 +18,12 @@ def test_main_generates_csv_file(
     source = tmp_path / "input.json"
     destination = tmp_path / "output.csv"
     source.write_text(
-        json.dumps([
-            {"name": "Ada", "role": "Engineer"},
-            {"name": "Grace", "role": "Scientist"},
-        ]),
+        json.dumps(
+            [
+                {"name": "Ada", "role": "Engineer"},
+                {"name": "Grace", "role": "Scientist"},
+            ]
+        ),
         encoding="utf-8",
     )
 

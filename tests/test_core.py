@@ -43,10 +43,12 @@ def test_convert_text_returns_csv_text() -> None:
     """It converts a JSON array into CSV text."""
     converter = JsonToCsvConverter()
 
-    payload = json.dumps([
-        {"id": 1, "name": "A"},
-        {"id": 2, "name": "B"},
-    ])
+    payload = json.dumps(
+        [
+            {"id": 1, "name": "A"},
+            {"id": 2, "name": "B"},
+        ]
+    )
 
     result = converter.convert_text(payload)
 
@@ -89,10 +91,15 @@ def test_convert_text_supports_custom_delimiter() -> None:
     converter = JsonToCsvConverter()
     options = ConversionOptions(delimiter=";")
 
-    result = converter.convert_text(json.dumps([
-        {"id": 1, "name": "A"},
-        {"id": 2, "name": "B"},
-    ]), options)
+    result = converter.convert_text(
+        json.dumps(
+            [
+                {"id": 1, "name": "A"},
+                {"id": 2, "name": "B"},
+            ]
+        ),
+        options,
+    )
 
     assert result.splitlines() == ["id;name", "1;A", "2;B"]
 
@@ -101,10 +108,15 @@ def test_convert_file_writes_csv_output(tmp_path: Path) -> None:
     """It writes converted CSV content to a destination file."""
     source = tmp_path / "input.json"
     destination = tmp_path / "nested" / "output.csv"
-    source.write_text(json.dumps([
-        {"id": 1, "name": "A"},
-        {"id": 2, "name": "B"},
-    ]), encoding="utf-8")
+    source.write_text(
+        json.dumps(
+            [
+                {"id": 1, "name": "A"},
+                {"id": 2, "name": "B"},
+            ]
+        ),
+        encoding="utf-8",
+    )
     converter = JsonToCsvConverter()
 
     result = converter.convert_file(
@@ -116,9 +128,11 @@ def test_convert_file_writes_csv_output(tmp_path: Path) -> None:
     )
 
     assert result == destination
-    assert destination.read_text(
-        encoding="utf-8"
-    ).splitlines() == ["id,name", "1,A", "2,B"]
+    assert destination.read_text(encoding="utf-8").splitlines() == [
+        "id,name",
+        "1,A",
+        "2,B",
+    ]
 
 
 def test_convert_file_raises_when_source_is_missing(tmp_path: Path) -> None:
@@ -151,8 +165,6 @@ def test_convert_text_preserves_rows(
     writer.writeheader()
     writer.writerows(rows)
 
-    assert result.replace(
-        "\r\n", "\n"
-    ) == expected_buffer.getvalue().replace(
+    assert result.replace("\r\n", "\n") == expected_buffer.getvalue().replace(
         "\r\n", "\n"
     )

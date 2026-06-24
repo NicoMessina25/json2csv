@@ -15,9 +15,7 @@ from json2csv.version import VERSION
 
 def build_parser() -> argparse.ArgumentParser:
     """Build and return the CLI argument parser."""
-    parser = argparse.ArgumentParser(
-        description="Convert JSON files to CSV."
-    )
+    parser = argparse.ArgumentParser(description="Convert JSON files to CSV.")
 
     parser.add_argument(
         "source",
