@@ -39,7 +39,7 @@ jobs:
         run: .venv313/bin/python -m pyright src tests
 
       - name: Pytest
-        run: .venv313/bin/python -m pytest
+        run: .venv313/bin/python -m pytest --cov=src/json2csv --cov-fail-under=85
 
       - name: Bandit
         run: .venv313/bin/python -m bandit -r src

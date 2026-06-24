@@ -59,7 +59,7 @@ json2csv ejemplos/sample.json \
 .venv313/bin/python -m black --check src tests
 .venv313/bin/python -m mypy src tests
 .venv313/bin/python -m pyright src tests
-.venv313/bin/python -m pytest --cov=src/json2csv --cov-fail-under=80
+.venv313/bin/python -m pytest --cov=src/json2csv --cov-fail-under=85
 .venv313/bin/python -m bandit -r src
 ```
 

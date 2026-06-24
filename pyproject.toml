@@ -65,7 +65,7 @@ quote-style = "double"
 indent-style = "space"
 
 [tool.pytest.ini_options]
-addopts = "--strict-markers --strict-config --cov=src/json2csv --cov-report=term-missing --cov-fail-under=80"
+addopts = "--strict-markers --strict-config --cov=src/json2csv --cov-report=term-missing --cov-fail-under=85"
 testpaths = ["tests"]
 
 [tool.coverage.run]
